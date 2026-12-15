@@ -27,10 +27,14 @@ export const useTransactionsStore = defineStore('transactions', () => {
       .slice(0, 5),
   )
 
+  function currentMonthPrefix(): string {
+    const now = new Date()
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  }
+
   // current month expenses grouped by category id
   const spendingThisMonth = computed(() => {
-    const now = new Date()
-    const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+    const monthPrefix = currentMonthPrefix()
 
     const result: Record<string, number> = {}
     for (const t of items.value) {
@@ -39,6 +43,12 @@ export const useTransactionsStore = defineStore('transactions', () => {
     }
     return result
   })
+
+  const incomeThisMonth = computed(() =>
+    items.value
+      .filter((t) => t.type === 'income' && t.date.startsWith(currentMonthPrefix()))
+      .reduce((sum, t) => sum + t.amount, 0),
+  )
 
   function add(data: Omit<Transaction, 'id'>) {
     items.value.push({ ...data, id: crypto.randomUUID() })
@@ -76,6 +86,7 @@ export const useTransactionsStore = defineStore('transactions', () => {
     balance,
     recent,
     spendingThisMonth,
+    incomeThisMonth,
     add,
     update,
     remove,
