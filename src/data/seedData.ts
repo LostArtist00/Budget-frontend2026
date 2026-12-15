@@ -1,8 +1,6 @@
 import type { Category, Transaction } from '@/types'
 
-// demo data for first visit
-// dates relative to today so it always looks fresh
-
+// demo data
 function daysAgo(days: number): string {
   const date = new Date()
   date.setDate(date.getDate() - days)
@@ -23,6 +21,8 @@ export function createSeedCategories(): Category[] {
     { id: 'cat-other', name: 'Other', icon: '📦', color: '#64748b', monthlyLimit: null },
   ]
 }
+
+
 
 export function createSeedTransactions(): Transaction[] {
   return [

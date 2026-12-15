@@ -11,6 +11,7 @@ export interface Transaction {
   date: string
 }
 
+
 export interface Category {
   id: string
   name: string

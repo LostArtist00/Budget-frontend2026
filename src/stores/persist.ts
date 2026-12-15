@@ -16,6 +16,7 @@ export const persistPlugin: PiniaPlugin = ({ store }) => {
     }
   }
 
+  
   store.$subscribe((_mutation, state) => {
     localStorage.setItem(key, JSON.stringify(state))
   })

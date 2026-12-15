@@ -55,6 +55,7 @@ export const useTransactionsStore = defineStore('transactions', () => {
     items.value = createSeedTransactions()
   }
 
+ 
   return {
     items,
     totalIncome,
