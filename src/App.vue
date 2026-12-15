@@ -1,85 +1,118 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span>💰</span>
+        <span>Coinly</span>
+      </div>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+      <nav class="side-nav">
+        <RouterLink class="side-link" to="/">📊 Dashboard</RouterLink>
+        <RouterLink class="side-link" to="/transactions">💸 Transactions</RouterLink>
+        <RouterLink class="side-link" to="/budgets">🎯 Budgets</RouterLink>
+        <RouterLink class="side-link" to="/reports">📈 Reports</RouterLink>
+        <RouterLink class="side-link" to="/settings">⚙️ Settings</RouterLink>
       </nav>
-    </div>
-  </header>
+    </aside>
 
-  <RouterView />
+    <main class="content">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+.app-shell {
+  display: flex;
+  min-height: 100vh;
 }
 
-.logo {
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 230px;
+  flex-shrink: 0;
+  padding: 1.25rem 0.75rem;
+  background-color: #1e293b;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem 1.5rem;
+  color: #f8fafc;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.side-link {
   display: block;
-  margin: 0 auto 2rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
+.side-link:hover {
+  background-color: #334155;
+  color: #f8fafc;
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+.side-link.router-link-active {
+  background-color: #10b981;
+  color: #fff;
+  font-weight: 600;
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
 }
 
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
+/* on small screens the sidebar becomes a horizontal top bar */
+@media (max-width: 767px) {
+  .app-shell {
+    flex-direction: column;
   }
 
-  .logo {
-    margin: 0 2rem 0 0;
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    overflow-x: auto;
   }
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
+  .brand {
+    padding: 0;
+    white-space: nowrap;
   }
 
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
+  .side-nav {
+    flex-direction: row;
+    white-space: nowrap;
+  }
 
-    padding: 1rem 0;
-    margin-top: 1rem;
+  .side-link {
+    white-space: nowrap;
+  }
+
+  .content {
+    padding: 1rem;
   }
 }
 </style>
