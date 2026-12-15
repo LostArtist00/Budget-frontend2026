@@ -1,7 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
 const router = createRouter({
-  // hash history keeps deep links working on GitHub Pages without any server config
+  // hash history for github pages, no server config needed
   history: createWebHashHistory(),
   routes: [
     {
@@ -30,7 +30,7 @@ const router = createRouter({
       component: () => import('../views/SettingsView.vue'),
     },
     {
-      // anything unknown falls back to the dashboard
+      // fallback to dashboard
       path: '/:pathMatch(.*)*',
       redirect: '/',
     },

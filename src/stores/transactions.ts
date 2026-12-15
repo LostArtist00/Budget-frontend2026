@@ -1,0 +1,71 @@
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+import type { Transaction } from '@/types'
+import { createSeedTransactions } from '@/data/seedData'
+
+export const useTransactionsStore = defineStore('transactions', () => {
+  const items = ref<Transaction[]>(createSeedTransactions())
+
+  const totalIncome = computed(() =>
+    items.value
+      .filter((t) => t.type === 'income')
+      .reduce((sum, t) => sum + t.amount, 0),
+  )
+
+  const totalExpenses = computed(() =>
+    items.value
+      .filter((t) => t.type === 'expense')
+      .reduce((sum, t) => sum + t.amount, 0),
+  )
+
+  const balance = computed(() => totalIncome.value - totalExpenses.value)
+
+  // newest first, for dashboard
+  const recent = computed(() =>
+    [...items.value]
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 5),
+  )
+
+  function add(data: Omit<Transaction, 'id'>) {
+    items.value.push({ ...data, id: crypto.randomUUID() })
+  }
+
+  function update(id: string, changes: Omit<Transaction, 'id'>) {
+    const item = items.value.find((t) => t.id === id)
+    if (item) Object.assign(item, changes)
+  }
+
+  function remove(id: string) {
+    items.value = items.value.filter((t) => t.id !== id)
+  }
+
+  // keep history when deleting a category
+  function moveToCategory(fromCategoryId: string, toCategoryId: string) {
+    for (const t of items.value) {
+      if (t.categoryId === fromCategoryId) t.categoryId = toCategoryId
+    }
+  }
+
+  function clearAll() {
+    items.value = []
+  }
+
+  function restoreDemoData() {
+    items.value = createSeedTransactions()
+  }
+
+  return {
+    items,
+    totalIncome,
+    totalExpenses,
+    balance,
+    recent,
+    add,
+    update,
+    remove,
+    moveToCategory,
+    clearAll,
+    restoreDemoData,
+  }
+})

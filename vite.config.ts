@@ -6,7 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // relative base so the production build works from the GitHub Pages subpath
+  // relative base for github pages subpath
   base: './',
   plugins: [
     vue(),

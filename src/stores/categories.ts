@@ -1,0 +1,39 @@
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+import type { Category } from '@/types'
+import { createSeedCategories } from '@/data/seedData'
+import { useTransactionsStore } from './transactions'
+
+const OTHER_CATEGORY_ID = 'cat-other'
+
+export const useCategoriesStore = defineStore('categories', () => {
+  const items = ref<Category[]>(createSeedCategories())
+
+  // id lookup map, faster then .find()
+  const byId = computed(() => {
+    const map: Record<string, Category> = {}
+    for (const category of items.value) map[category.id] = category
+    return map
+  })
+
+  function get(id: string | null): Category | undefined {
+    return id ? byId.value[id] : undefined
+  }
+
+  function add(data: Omit<Category, 'id'>) {
+    items.value.push({ ...data, id: crypto.randomUUID() })
+  }
+
+  function update(id: string, changes: Omit<Category, 'id'>) {
+    const category = byId.value[id]
+    if (category) Object.assign(category, changes)
+  }
+
+  function remove(id: string) {
+    // move to Other first, keep history
+    useTransactionsStore().moveToCategory(id, OTHER_CATEGORY_ID)
+    items.value = items.value.filter((c) => c.id !== id)
+  }
+
+  return { items, byId, get, add, update, remove }
+})

@@ -82,7 +82,7 @@ import { RouterLink, RouterView } from 'vue-router'
   padding: 2rem;
 }
 
-/* on small screens the sidebar becomes a horizontal top bar */
+/* small screens: sidebar becomes top bar */
 @media (max-width: 767px) {
   .app-shell {
     flex-direction: column;
