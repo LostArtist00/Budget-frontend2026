@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import type { Category } from '@/types'
+
+defineProps<{
+  category?: Category
+}>()
+</script>
+
+<template>
+  <span
+    v-if="category"
+    class="chip"
+    :style="{ backgroundColor: category.color + '1a', color: category.color }"
+  >
+    {{ category.icon }} {{ category.name }}
+  </span>
+  <span v-else class="chip chip-plain">Uncategorized</span>
+</template>
+
+<style scoped>
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-plain {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+</style>

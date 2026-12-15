@@ -1,0 +1,29 @@
+<script setup lang="ts">
+import type { Transaction } from '@/types'
+import CategoryChip from '../common/CategoryChip.vue'
+import { useCategoriesStore } from '@/stores/categories'
+import { useCurrency } from '@/composables/useCurrency'
+import { useDateFormat } from '@/composables/useDateFormat'
+
+defineProps<{
+  transaction: Transaction
+}>()
+
+const categories = useCategoriesStore()
+const { format: formatAmount } = useCurrency()
+const { format: formatDate } = useDateFormat()
+</script>
+
+<template>
+  <tr>
+    <td>{{ formatDate(transaction.date) }}</td>
+    <td>{{ transaction.description }}</td>
+    <td><CategoryChip :category="categories.get(transaction.categoryId)" /></td>
+    <td
+      class="text-end fw-semibold"
+      :class="transaction.type === 'income' ? 'text-success' : 'text-danger'"
+    >
+      {{ transaction.type === 'income' ? '+' : '-' }}{{ formatAmount(transaction.amount) }}
+    </td>
+  </tr>
+</template>
