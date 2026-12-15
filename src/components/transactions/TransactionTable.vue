@@ -11,6 +11,7 @@ defineProps<{
 const emit = defineEmits<{
   sort: [field: 'date' | 'amount']
   edit: [transaction: Transaction]
+  remove: [transaction: Transaction]
 }>()
 </script>
 
@@ -28,6 +29,7 @@ const emit = defineEmits<{
             <th class="sortable text-end" @click="emit('sort', 'amount')">
               Amount<span v-if="sortBy === 'amount'"> {{ sortDir === 'asc' ? '↑' : '↓' }}</span>
             </th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -36,6 +38,7 @@ const emit = defineEmits<{
             :key="transaction.id"
             :transaction="transaction"
             @edit="emit('edit', $event)"
+            @remove="emit('remove', $event)"
           />
         </tbody>
       </table>

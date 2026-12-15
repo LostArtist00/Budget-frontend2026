@@ -11,6 +11,7 @@ defineProps<{
 
 const emit = defineEmits<{
   edit: [transaction: Transaction]
+  remove: [transaction: Transaction]
 }>()
 
 const categories = useCategoriesStore()
@@ -28,6 +29,16 @@ const { format: formatDate } = useDateFormat()
       :class="transaction.type === 'income' ? 'text-success' : 'text-danger'"
     >
       {{ transaction.type === 'income' ? '+' : '-' }}{{ formatAmount(transaction.amount) }}
+    </td>
+    <td class="text-end">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline-danger"
+        title="Delete"
+        @click.stop="emit('remove', transaction)"
+      >
+        🗑
+      </button>
     </td>
   </tr>
 </template>

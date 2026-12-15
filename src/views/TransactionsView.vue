@@ -6,6 +6,7 @@ import { useCategoriesStore } from '@/stores/categories'
 import TransactionTable from '@/components/transactions/TransactionTable.vue'
 import TransactionForm from '@/components/transactions/TransactionForm.vue'
 import ModalDialog from '@/components/common/ModalDialog.vue'
+import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 
 const transactions = useTransactionsStore()
@@ -19,6 +20,8 @@ const sortDir = ref<'asc' | 'desc'>('desc')
 
 const showModal = ref(false)
 const editingTransaction = ref<Transaction | null>(null)
+
+const deletingTransaction = ref<Transaction | null>(null)
 
 const filteredTransactions = computed(() => {
   const term = search.value.toLowerCase()
@@ -38,6 +41,12 @@ const filteredTransactions = computed(() => {
 
   return result
 })
+
+const deleteMessage = computed(() =>
+  deletingTransaction.value
+    ? `Delete "${deletingTransaction.value.description}" permanently? This cannot be undone.`
+    : '',
+)
 
 function toggleSort(field: 'date' | 'amount') {
   if (sortBy.value === field) {
@@ -65,6 +74,17 @@ function handleSave(data: Omit<Transaction, 'id'>) {
     transactions.add(data)
   }
   showModal.value = false
+}
+
+function openDeleteForm(transaction: Transaction) {
+  deletingTransaction.value = transaction
+}
+
+function confirmDelete() {
+  if (deletingTransaction.value) {
+    transactions.remove(deletingTransaction.value.id)
+  }
+  deletingTransaction.value = null
 }
 </script>
 
@@ -134,6 +154,7 @@ function handleSave(data: Omit<Transaction, 'id'>) {
       :sort-dir="sortDir"
       @sort="toggleSort"
       @edit="openEditForm"
+      @remove="openDeleteForm"
     />
     <EmptyState v-else>No transactions match your filters.</EmptyState>
 
@@ -148,5 +169,13 @@ function handleSave(data: Omit<Transaction, 'id'>) {
         @cancel="showModal = false"
       />
     </ModalDialog>
+
+    <ConfirmDialog
+      :open="deletingTransaction !== null"
+      title="Delete transaction"
+      :message="deleteMessage"
+      @confirm="confirmDelete"
+      @cancel="deletingTransaction = null"
+    />
   </div>
 </template>
