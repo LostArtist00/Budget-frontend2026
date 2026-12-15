@@ -9,13 +9,17 @@ defineProps<{
   transaction: Transaction
 }>()
 
+const emit = defineEmits<{
+  edit: [transaction: Transaction]
+}>()
+
 const categories = useCategoriesStore()
 const { format: formatAmount } = useCurrency()
 const { format: formatDate } = useDateFormat()
 </script>
 
 <template>
-  <tr>
+  <tr class="clickable" title="Click to edit" @click="emit('edit', transaction)">
     <td>{{ formatDate(transaction.date) }}</td>
     <td>{{ transaction.description }}</td>
     <td><CategoryChip :category="categories.get(transaction.categoryId)" /></td>
@@ -27,3 +31,9 @@ const { format: formatDate } = useDateFormat()
     </td>
   </tr>
 </template>
+
+<style scoped>
+.clickable {
+  cursor: pointer;
+}
+</style>

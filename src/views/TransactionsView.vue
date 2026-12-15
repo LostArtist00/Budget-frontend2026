@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import type { Transaction } from '@/types'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useCategoriesStore } from '@/stores/categories'
 import TransactionTable from '@/components/transactions/TransactionTable.vue'
+import TransactionForm from '@/components/transactions/TransactionForm.vue'
+import ModalDialog from '@/components/common/ModalDialog.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 
 const transactions = useTransactionsStore()
@@ -13,6 +16,9 @@ const categoryFilter = ref('all')
 const typeFilter = ref<'all' | 'income' | 'expense'>('all')
 const sortBy = ref<'date' | 'amount'>('date')
 const sortDir = ref<'asc' | 'desc'>('desc')
+
+const showModal = ref(false)
+const editingTransaction = ref<Transaction | null>(null)
 
 const filteredTransactions = computed(() => {
   const term = search.value.toLowerCase()
@@ -41,12 +47,38 @@ function toggleSort(field: 'date' | 'amount') {
     sortDir.value = 'desc'
   }
 }
+
+function openAddForm() {
+  editingTransaction.value = null
+  showModal.value = true
+}
+
+function openEditForm(transaction: Transaction) {
+  editingTransaction.value = transaction
+  showModal.value = true
+}
+
+function handleSave(data: Omit<Transaction, 'id'>) {
+  if (editingTransaction.value) {
+    transactions.update(editingTransaction.value.id, data)
+  } else {
+    transactions.add(data)
+  }
+  showModal.value = false
+}
 </script>
 
 <template>
   <div>
-    <h1 class="h3 mb-1">Transactions</h1>
-    <p class="text-secondary mb-4">All your income and expenses in one place.</p>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+      <div>
+        <h1 class="h3 mb-1">Transactions</h1>
+        <p class="text-secondary mb-0">All your income and expenses in one place.</p>
+      </div>
+      <button type="button" class="btn btn-success" @click="openAddForm">
+        + Add transaction
+      </button>
+    </div>
 
     <div class="card shadow-sm mb-3">
       <div class="card-body d-flex flex-wrap gap-2 align-items-center">
@@ -101,7 +133,20 @@ function toggleSort(field: 'date' | 'amount') {
       :sort-by="sortBy"
       :sort-dir="sortDir"
       @sort="toggleSort"
+      @edit="openEditForm"
     />
     <EmptyState v-else>No transactions match your filters.</EmptyState>
+
+    <ModalDialog
+      :open="showModal"
+      :title="editingTransaction ? 'Edit transaction' : 'Add transaction'"
+      @close="showModal = false"
+    >
+      <TransactionForm
+        :transaction="editingTransaction"
+        @save="handleSave"
+        @cancel="showModal = false"
+      />
+    </ModalDialog>
   </div>
 </template>

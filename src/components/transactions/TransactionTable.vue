@@ -10,6 +10,7 @@ defineProps<{
 
 const emit = defineEmits<{
   sort: [field: 'date' | 'amount']
+  edit: [transaction: Transaction]
 }>()
 </script>
 
@@ -34,6 +35,7 @@ const emit = defineEmits<{
             v-for="transaction in transactions"
             :key="transaction.id"
             :transaction="transaction"
+            @edit="emit('edit', $event)"
           />
         </tbody>
       </table>
