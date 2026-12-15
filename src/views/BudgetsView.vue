@@ -1,6 +1,170 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { Category } from '@/types'
+import { useCategoriesStore } from '@/stores/categories'
+import { useTransactionsStore } from '@/stores/transactions'
+import { useCurrency } from '@/composables/useCurrency'
+import CategoryForm from '@/components/categories/CategoryForm.vue'
+import ModalDialog from '@/components/common/ModalDialog.vue'
+import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
+import EmptyState from '@/components/common/EmptyState.vue'
+
+const categories = useCategoriesStore()
+const transactions = useTransactionsStore()
+const { format } = useCurrency()
+
+const showModal = ref(false)
+const editingCategory = ref<Category | null>(null)
+
+const deletingCategory = ref<Category | null>(null)
+
+const cards = computed(() =>
+  categories.items.map((category) => {
+    const spent = transactions.spendingThisMonth[category.id] ?? 0
+    const limit = category.monthlyLimit
+    const percent = limit !== null && limit > 0 ? Math.min((spent / limit) * 100, 100) : 0
+    return {
+      category,
+      spent,
+      limit,
+      percent,
+      overBudget: limit !== null && spent > limit,
+    }
+  }),
+)
+
+const deleteMessage = computed(() =>
+  deletingCategory.value
+    ? `Delete "${deletingCategory.value.name}"? Its transactions will be moved to "Other".`
+    : '',
+)
+
+function barClass(percent: number): string {
+  if (percent >= 100) return 'bg-danger'
+  if (percent >= 75) return 'bg-warning'
+  return 'bg-success'
+}
+
+function openAddForm() {
+  editingCategory.value = null
+  showModal.value = true
+}
+
+function openEditForm(category: Category) {
+  editingCategory.value = category
+  showModal.value = true
+}
+
+function handleSave(data: Omit<Category, 'id'>) {
+  if (editingCategory.value) {
+    categories.update(editingCategory.value.id, data)
+  } else {
+    categories.add(data)
+  }
+  showModal.value = false
+}
+
+function openDeleteForm(category: Category) {
+  deletingCategory.value = category
+}
+
+function confirmDelete() {
+  if (deletingCategory.value) {
+    categories.remove(deletingCategory.value.id)
+  }
+  deletingCategory.value = null
+}
+</script>
+
 <template>
   <div>
-    <h1 class="h3 mb-1">Budgets</h1>
-    <p class="text-secondary mb-0">Set monthly limits for each category here.</p>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+      <div>
+        <h1 class="h3 mb-1">Budgets</h1>
+        <p class="text-secondary mb-0">Monthly limits per category and how much you have spent.</p>
+      </div>
+      <button type="button" class="btn btn-brand" @click="openAddForm">
+        + Add category
+      </button>
+    </div>
+
+    <div v-if="cards.length > 0" class="row g-3">
+      <div v-for="card in cards" :key="card.category.id" class="col-12 col-md-6 col-xl-4">
+        <div
+          class="card shadow-sm h-100 clickable"
+          title="Click to edit"
+          @click="openEditForm(card.category)"
+        >
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="cat-dot" :style="{ backgroundColor: card.category.color }"></span>
+                <span class="fw-semibold">{{ card.category.name }}</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                title="Delete category"
+                @click.stop="openDeleteForm(card.category)"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+              <span>{{ format(card.spent) }} spent</span>
+              <span v-if="card.limit" class="text-secondary">of {{ format(card.limit) }}</span>
+              <span v-else class="text-secondary">no limit</span>
+            </div>
+
+            <div v-if="card.limit" class="progress" style="height: 8px">
+              <div
+                class="progress-bar"
+                :class="barClass(card.percent)"
+                :style="{ width: card.percent + '%' }"
+              ></div>
+            </div>
+
+            <div v-if="card.overBudget" class="mt-2">
+              <span class="badge text-bg-danger">Over budget!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <EmptyState v-else>No categories yet. Add your first one.</EmptyState>
+
+    <ModalDialog
+      :open="showModal"
+      :title="editingCategory ? 'Edit category' : 'Add category'"
+      @close="showModal = false"
+    >
+      <CategoryForm
+        :category="editingCategory"
+        @save="handleSave"
+        @cancel="showModal = false"
+      />
+    </ModalDialog>
+
+    <ConfirmDialog
+      :open="deletingCategory !== null"
+      title="Delete category"
+      :message="deleteMessage"
+      @confirm="confirmDelete"
+      @cancel="deletingCategory = null"
+    />
   </div>
 </template>
+
+<style scoped>
+.clickable {
+  cursor: pointer;
+}
+
+.cat-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+</style>

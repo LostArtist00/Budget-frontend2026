@@ -11,14 +11,14 @@ function daysAgo(days: number): string {
 
 export function createSeedCategories(): Category[] {
   return [
-    { id: 'cat-food', name: 'Food', icon: '🍕', color: '#f97316', monthlyLimit: 300 },
-    { id: 'cat-transport', name: 'Transport', icon: '🚌', color: '#3b82f6', monthlyLimit: 100 },
-    { id: 'cat-housing', name: 'Housing', icon: '🏠', color: '#8b5cf6', monthlyLimit: 450 },
-    { id: 'cat-entertainment', name: 'Entertainment', icon: '🎬', color: '#ec4899', monthlyLimit: 120 },
-    { id: 'cat-health', name: 'Health', icon: '💊', color: '#14b8a6', monthlyLimit: 60 },
-    { id: 'cat-shopping', name: 'Shopping', icon: '🛍️', color: '#eab308', monthlyLimit: 150 },
-    { id: 'cat-salary', name: 'Salary', icon: '💼', color: '#22c55e', monthlyLimit: null },
-    { id: 'cat-other', name: 'Other', icon: '📦', color: '#64748b', monthlyLimit: null },
+    { id: 'cat-food', name: 'Food', color: '#f97316', monthlyLimit: 300 },
+    { id: 'cat-transport', name: 'Transport', color: '#3b82f6', monthlyLimit: 100 },
+    { id: 'cat-housing', name: 'Housing', color: '#8b5cf6', monthlyLimit: 450 },
+    { id: 'cat-entertainment', name: 'Entertainment', color: '#ec4899', monthlyLimit: 120 },
+    { id: 'cat-health', name: 'Health', color: '#14b8a6', monthlyLimit: 60 },
+    { id: 'cat-shopping', name: 'Shopping', color: '#eab308', monthlyLimit: 150 },
+    { id: 'cat-salary', name: 'Salary', color: '#22c55e', monthlyLimit: null },
+    { id: 'cat-other', name: 'Other', color: '#64748b', monthlyLimit: null },
   ]
 }
 

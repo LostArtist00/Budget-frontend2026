@@ -15,7 +15,6 @@ export interface Transaction {
 export interface Category {
   id: string
   name: string
-  icon: string
   color: string
   // monthly limit, null = unlimited
   monthlyLimit: number | null

@@ -6,16 +6,15 @@ import { RouterLink, RouterView } from 'vue-router'
   <div class="app-shell">
     <aside class="sidebar">
       <div class="brand">
-        <span>💰</span>
-        <span>Coinly</span>
+        <span>Coin<span class="brand-accent">ly</span></span>
       </div>
 
       <nav class="side-nav">
-        <RouterLink class="side-link" to="/">📊 Dashboard</RouterLink>
-        <RouterLink class="side-link" to="/transactions">💸 Transactions</RouterLink>
-        <RouterLink class="side-link" to="/budgets">🎯 Budgets</RouterLink>
-        <RouterLink class="side-link" to="/reports">📈 Reports</RouterLink>
-        <RouterLink class="side-link" to="/settings">⚙️ Settings</RouterLink>
+        <RouterLink class="side-link" to="/">Dashboard</RouterLink>
+        <RouterLink class="side-link" to="/transactions">Transactions</RouterLink>
+        <RouterLink class="side-link" to="/budgets">Budgets</RouterLink>
+        <RouterLink class="side-link" to="/reports">Reports</RouterLink>
+        <RouterLink class="side-link" to="/settings">Settings</RouterLink>
       </nav>
     </aside>
 
@@ -37,17 +36,21 @@ import { RouterLink, RouterView } from 'vue-router'
   width: 230px;
   flex-shrink: 0;
   padding: 1.25rem 0.75rem;
-  background-color: #1e293b;
+  background-color: #0f102d;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
   padding: 0 0.75rem 1.5rem;
   color: #f8fafc;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-accent {
+  color: #ec633c;
 }
 
 .side-nav {
@@ -66,12 +69,12 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 
 .side-link:hover {
-  background-color: #334155;
+  background-color: #1e2145;
   color: #f8fafc;
 }
 
 .side-link.router-link-active {
-  background-color: #10b981;
+  background-color: #ec633c;
   color: #fff;
   font-weight: 600;
 }

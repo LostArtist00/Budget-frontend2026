@@ -95,7 +95,7 @@ function confirmDelete() {
         <h1 class="h3 mb-1">Transactions</h1>
         <p class="text-secondary mb-0">All your income and expenses in one place.</p>
       </div>
-      <button type="button" class="btn btn-success" @click="openAddForm">
+      <button type="button" class="btn btn-brand" @click="openAddForm">
         + Add transaction
       </button>
     </div>
@@ -112,7 +112,7 @@ function confirmDelete() {
         <select v-model="categoryFilter" class="form-select" style="width: 190px">
           <option value="all">All categories</option>
           <option v-for="category in categories.items" :key="category.id" :value="category.id">
-            {{ category.icon }} {{ category.name }}
+            {{ category.name }}
           </option>
         </select>
         <div class="btn-group">

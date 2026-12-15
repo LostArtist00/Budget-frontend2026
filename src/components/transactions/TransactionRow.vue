@@ -37,7 +37,7 @@ const { format: formatDate } = useDateFormat()
         title="Delete"
         @click.stop="emit('remove', transaction)"
       >
-        🗑
+        ×
       </button>
     </td>
   </tr>

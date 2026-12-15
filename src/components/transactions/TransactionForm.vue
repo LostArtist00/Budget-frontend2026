@@ -90,7 +90,7 @@ function submit() {
       <label class="form-label" for="tx-category">Category</label>
       <select id="tx-category" v-model="form.categoryId" class="form-select">
         <option v-for="category in categories.items" :key="category.id" :value="category.id">
-          {{ category.icon }} {{ category.name }}
+          {{ category.name }}
         </option>
       </select>
     </div>
@@ -104,7 +104,7 @@ function submit() {
       <button type="button" class="btn btn-outline-secondary" @click="emit('cancel')">
         Cancel
       </button>
-      <button type="submit" class="btn btn-success" :disabled="!isValid">
+      <button type="submit" class="btn btn-brand" :disabled="!isValid">
         {{ transaction ? 'Save changes' : 'Add transaction' }}
       </button>
     </div>
