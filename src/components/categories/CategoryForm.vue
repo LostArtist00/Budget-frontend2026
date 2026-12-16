@@ -11,6 +11,9 @@ const emit = defineEmits<{
   cancel: []
 }>()
 
+// monthly limit is optional, but if filled it must be a plain number
+const LIMIT_PATTERN = /^\d+([.,]\d{1,2})?$/
+
 const form = reactive<{
   name: string
   color: string
@@ -21,7 +24,13 @@ const form = reactive<{
   monthlyLimit: props.category?.monthlyLimit != null ? String(props.category.monthlyLimit) : '',
 })
 
-const isValid = computed(() => form.name.trim() !== '')
+const isValid = computed(() => {
+  const limitFilled = form.monthlyLimit.trim() !== ''
+  return (
+    form.name.trim() !== '' &&
+    (!limitFilled || LIMIT_PATTERN.test(form.monthlyLimit.trim()))
+  )
+})
 
 function submit() {
   if (!isValid.value) return

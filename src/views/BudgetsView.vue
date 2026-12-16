@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { Category } from '@/types'
-import { useCategoriesStore } from '@/stores/categories'
+import { useCategoriesStore, OTHER_CATEGORY_ID } from '@/stores/categories'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useCurrency } from '@/composables/useCurrency'
 import CategoryForm from '@/components/categories/CategoryForm.vue'
@@ -108,9 +108,11 @@ function confirmDelete() {
                 <span class="fw-semibold">{{ card.category.name }}</span>
               </div>
               <button
+                v-if="card.category.id !== OTHER_CATEGORY_ID"
                 type="button"
                 class="btn btn-sm btn-outline-danger"
                 title="Delete category"
+                aria-label="Delete category"
                 @click.stop="openDeleteForm(card.category)"
               >
                 ×
@@ -146,6 +148,7 @@ function confirmDelete() {
       @close="showModal = false"
     >
       <CategoryForm
+        :key="editingCategory?.id ?? 'new'"
         :category="editingCategory"
         @save="handleSave"
         @cancel="showModal = false"

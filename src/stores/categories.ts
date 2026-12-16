@@ -4,12 +4,12 @@ import type { Category } from '@/types'
 import { createSeedCategories } from '@/data/seedData'
 import { useTransactionsStore } from './transactions'
 
-const OTHER_CATEGORY_ID = 'cat-other'
+export const OTHER_CATEGORY_ID = 'cat-other'
 
 export const useCategoriesStore = defineStore('categories', () => {
   const items = ref<Category[]>(createSeedCategories())
 
-  // id lookup map, faster then .find()
+  // id lookup map\ faster then .find()
   const byId = computed(() => {
     const map: Record<string, Category> = {}
     for (const category of items.value) map[category.id] = category
@@ -30,7 +30,8 @@ export const useCategoriesStore = defineStore('categories', () => {
   }
 
   function remove(id: string) {
-    // move to Other first, keep history
+    // Other - the fallback target nikdy nemaz
+    if (id === OTHER_CATEGORY_ID) return
     useTransactionsStore().moveToCategory(id, OTHER_CATEGORY_ID)
     items.value = items.value.filter((c) => c.id !== id)
   }

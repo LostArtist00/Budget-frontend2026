@@ -35,6 +35,7 @@ const { format: formatDate } = useDateFormat()
         type="button"
         class="btn btn-sm btn-outline-danger"
         title="Delete"
+        aria-label="Delete transaction"
         @click.stop="emit('remove', transaction)"
       >
         ×

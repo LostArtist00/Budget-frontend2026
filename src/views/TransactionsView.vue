@@ -170,6 +170,7 @@ function confirmDelete() {
       @close="showModal = false"
     >
       <TransactionForm
+        :key="editingTransaction?.id ?? 'new'"
         :transaction="editingTransaction"
         @save="handleSave"
         @cancel="showModal = false"

@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import ModalDialog from './ModalDialog.vue'
 
-defineProps<{
-  open: boolean
-  title: string
-  message: string
-  confirmText?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    open: boolean
+    title: string
+    message: string
+    confirmText?: string
+    confirmClass?: string
+  }>(),
+  { confirmClass: 'btn-danger' },
+)
 
 const emit = defineEmits<{
   confirm: []
@@ -21,7 +25,7 @@ const emit = defineEmits<{
       <button type="button" class="btn btn-outline-secondary" @click="emit('cancel')">
         Cancel
       </button>
-      <button type="button" class="btn btn-danger" @click="emit('confirm')">
+      <button type="button" :class="['btn', props.confirmClass]" @click="emit('confirm')">
         {{ confirmText || 'Delete' }}
       </button>
     </div>

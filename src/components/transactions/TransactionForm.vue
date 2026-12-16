@@ -16,6 +16,9 @@ const emit = defineEmits<{
 const categories = useCategoriesStore()
 const { today } = useDateFormat()
 
+// amount must be a plain number, "12abc" and "-5" are rejected
+const AMOUNT_PATTERN = /^\d+([.,]\d{1,2})?$/
+
 const form = reactive<{
   type: TransactionType
   amount: string
@@ -34,8 +37,9 @@ const amount = computed(() => parseFloat(form.amount.replace(',', '.')))
 
 const isValid = computed(() => {
   return (
-    form.description.trim() !== '' &&
+    AMOUNT_PATTERN.test(form.amount.trim()) &&
     amount.value > 0 &&
+    form.description.trim() !== '' &&
     form.categoryId !== '' &&
     form.date !== ''
   )

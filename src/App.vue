@@ -80,7 +80,7 @@ const { visible, message, color } = useSnackbar()
   color: #f8fafc;
 }
 
-.side-link.router-link-active {
+.side-link.router-link-exact-active {
   background-color: #ec633c;
   color: #fff;
   font-weight: 600;

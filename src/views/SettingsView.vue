@@ -86,6 +86,7 @@ function confirmAction() {
       :title="confirmTitle"
       :message="confirmMessage"
       :confirm-text="pendingAction === 'restore' ? 'Restore' : 'Delete'"
+      :confirm-class="pendingAction === 'restore' ? 'btn-brand' : 'btn-danger'"
       @confirm="confirmAction"
       @cancel="pendingAction = null"
     />
