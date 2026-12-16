@@ -27,6 +27,25 @@ const categoryRows = computed(() => {
     percent: max > 0 ? (row.spent / max) * 100 : 0,
   }))
 })
+
+const pie = computed(() => {
+  const total = categoryRows.value.reduce((sum, row) => sum + row.spent, 0)
+  let offset = 0
+  const stops: string[] = []
+  for (const row of categoryRows.value) {
+    const start = offset
+    offset += (row.spent / total) * 100
+    stops.push(`${row.category.color} ${start.toFixed(2)}% ${offset.toFixed(2)}%`)
+  }
+  return {
+    total,
+    background: `conic-gradient(${stops.join(', ')})`,
+    slices: categoryRows.value.map((row) => ({
+      ...row,
+      share: Math.round((row.spent / total) * 100),
+    })),
+  }
+})
 </script>
 
 <template>
@@ -58,31 +77,58 @@ const categoryRows = computed(() => {
       </div>
     </div>
 
-    <div class="card shadow-sm">
-      <div class="card-header bg-white py-3">
-        <span class="fw-semibold">Spending by category</span>
-      </div>
-      <div class="card-body">
-        <div v-if="categoryRows.length > 0">
-          <div v-for="row in categoryRows" :key="row.category.id" class="mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-1">
-              <span class="d-flex align-items-center gap-2">
-                <span class="cat-dot" :style="{ backgroundColor: row.category.color }"></span>
-                {{ row.category.name }}
-              </span>
-              <span class="fw-semibold">{{ format(row.spent) }}</span>
+    <div class="row g-3">
+      <div class="col-12 col-lg-5">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white py-3">
+            <span class="fw-semibold">Spending split</span>
+          </div>
+          <div class="card-body">
+            <div v-if="pie.total > 0" class="pie-wrap">
+              <div class="pie" :style="{ background: pie.background }"></div>
+              <ul class="list-unstyled pie-legend mb-0">
+                <li v-for="slice in pie.slices" :key="slice.category.id">
+                  <span class="cat-dot" :style="{ backgroundColor: slice.category.color }"></span>
+                  <span class="flex-grow-1">{{ slice.category.name }}</span>
+                  <span class="text-secondary">{{ slice.share }}%</span>
+                </li>
+              </ul>
             </div>
-            <div class="progress" style="height: 10px">
-              <div
-                class="progress-bar"
-                :style="{ width: row.percent + '%', backgroundColor: row.category.color }"
-              ></div>
-            </div>
+            <p v-else class="text-secondary text-center py-4 mb-0">
+              No spending recorded this month.
+            </p>
           </div>
         </div>
-        <p v-else class="text-secondary text-center py-4 mb-0">
-          No spending recorded this month.
-        </p>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-sm h-100">
+          <div class="card-header bg-white py-3">
+            <span class="fw-semibold">Spending by category</span>
+          </div>
+          <div class="card-body">
+            <div v-if="categoryRows.length > 0">
+              <div v-for="row in categoryRows" :key="row.category.id" class="mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <span class="d-flex align-items-center gap-2">
+                    <span class="cat-dot" :style="{ backgroundColor: row.category.color }"></span>
+                    {{ row.category.name }}
+                  </span>
+                  <span class="fw-semibold">{{ format(row.spent) }}</span>
+                </div>
+                <div class="progress" style="height: 10px">
+                  <div
+                    class="progress-bar"
+                    :style="{ width: row.percent + '%', backgroundColor: row.category.color }"
+                  ></div>
+                </div>
+              </div>
+            </div>
+            <p v-else class="text-secondary text-center py-4 mb-0">
+              No spending recorded this month.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -94,5 +140,33 @@ const categoryRows = computed(() => {
   height: 12px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+.pie-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pie {
+  width: 170px;
+  height: 170px;
+  margin-inline: auto;
+  border-radius: 50%;
+  flex-shrink: 0;
+  mask: radial-gradient(circle, transparent 55%, #000 56%);
+}
+
+.pie-legend {
+  flex: 1;
+  min-width: 160px;
+}
+
+.pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 </style>

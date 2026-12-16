@@ -7,6 +7,8 @@ import './assets/main.css'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createVuetify } from 'vuetify'
+// only the components we actually use — keeps the bundle small
+import { VBtn, VCard, VCardText, VCardTitle, VDialog, VSnackbar } from 'vuetify/components'
 
 import App from './App.vue'
 import router from './router'
@@ -19,6 +21,10 @@ pinia.use(persistPlugin)
 
 app.use(pinia)
 app.use(router)
-app.use(createVuetify())
+app.use(
+  createVuetify({
+    components: { VBtn, VCard, VCardText, VCardTitle, VDialog, VSnackbar },
+  }),
+)
 
 app.mount('#app')

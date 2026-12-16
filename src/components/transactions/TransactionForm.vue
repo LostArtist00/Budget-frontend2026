@@ -3,6 +3,7 @@ import { computed, reactive } from 'vue'
 import type { Transaction, TransactionType } from '@/types'
 import { useCategoriesStore } from '@/stores/categories'
 import { useDateFormat } from '@/composables/useDateFormat'
+import { parseAmount } from '@/utils/amount'
 
 const props = defineProps<{
   transaction: Transaction | null
@@ -15,9 +16,6 @@ const emit = defineEmits<{
 
 const categories = useCategoriesStore()
 const { today } = useDateFormat()
-
-// amount must be a plain number, "12abc" and "-5" are rejected
-const AMOUNT_PATTERN = /^\d+([.,]\d{1,2})?$/
 
 const form = reactive<{
   type: TransactionType
@@ -33,11 +31,11 @@ const form = reactive<{
   date: props.transaction?.date ?? today(),
 })
 
-const amount = computed(() => parseFloat(form.amount.replace(',', '.')))
+const amount = computed(() => parseAmount(form.amount))
 
 const isValid = computed(() => {
   return (
-    AMOUNT_PATTERN.test(form.amount.trim()) &&
+    amount.value !== null &&
     amount.value > 0 &&
     form.description.trim() !== '' &&
     form.categoryId !== '' &&
@@ -46,10 +44,11 @@ const isValid = computed(() => {
 })
 
 function submit() {
-  if (!isValid.value) return
+  const value = amount.value
+  if (!isValid.value || value === null) return
   emit('save', {
     type: form.type,
-    amount: Math.round(amount.value * 100) / 100,
+    amount: Math.round(value * 100) / 100,
     description: form.description.trim(),
     categoryId: form.categoryId,
     date: form.date,

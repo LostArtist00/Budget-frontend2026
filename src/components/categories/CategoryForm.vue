@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue'
 import type { Category } from '@/types'
+import { parseAmount } from '@/utils/amount'
 
 const props = defineProps<{
   category: Category | null
@@ -10,9 +11,6 @@ const emit = defineEmits<{
   save: [data: Omit<Category, 'id'>]
   cancel: []
 }>()
-
-// monthly limit is optional, but if filled it must be a plain number
-const LIMIT_PATTERN = /^\d+([.,]\d{1,2})?$/
 
 const form = reactive<{
   name: string
@@ -24,21 +22,20 @@ const form = reactive<{
   monthlyLimit: props.category?.monthlyLimit != null ? String(props.category.monthlyLimit) : '',
 })
 
+const limit = computed(() => parseAmount(form.monthlyLimit))
+
 const isValid = computed(() => {
   const limitFilled = form.monthlyLimit.trim() !== ''
-  return (
-    form.name.trim() !== '' &&
-    (!limitFilled || LIMIT_PATTERN.test(form.monthlyLimit.trim()))
-  )
+  return form.name.trim() !== '' && (!limitFilled || limit.value !== null)
 })
 
 function submit() {
   if (!isValid.value) return
-  const limit = parseFloat(form.monthlyLimit.replace(',', '.'))
+  const value = limit.value
   emit('save', {
     name: form.name.trim(),
     color: form.color,
-    monthlyLimit: Number.isFinite(limit) && limit > 0 ? limit : null,
+    monthlyLimit: value !== null && value > 0 ? value : null,
   })
 }
 </script>

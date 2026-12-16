@@ -7,6 +7,7 @@ A simple budget tracker built with Vue 3 as a semester project.
 - Dashboard with balance, income and expenses overview
 - Transactions: add, edit, delete, search, filter and sort
 - Budgets: monthly limits per category with progress bars
+- Goals: savings goals with contributions and progress tracking
 - Reports: monthly summary and spending by category
 - Settings: currency, restore demo data, clear data
 - All data is stored in the browser (localStorage), it survives refreshes

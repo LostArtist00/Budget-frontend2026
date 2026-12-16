@@ -11,11 +11,19 @@ export interface Transaction {
   date: string
 }
 
-
 export interface Category {
   id: string
   name: string
   color: string
   // monthly limit, null = unlimited
   monthlyLimit: number | null
+}
+
+export interface Goal {
+  id: string
+  name: string
+  // always positive, progress = saved / target
+  target: number
+  saved: number
+  color: string
 }

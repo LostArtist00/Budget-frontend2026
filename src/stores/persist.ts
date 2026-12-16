@@ -12,11 +12,11 @@ export const persistPlugin: PiniaPlugin = ({ store }) => {
       store.$patch(JSON.parse(saved))
     }
   } catch {
-    // broken or unreadable saved data, drop it and use defaults
+  // storage unavailable -app just runs without persistence
     try {
       localStorage.removeItem(key)
     } catch {
-      // storage unavailable -app just runs without persistence
+      // storage unavailable, app just runs without persistence
     }
   }
 
@@ -24,7 +24,7 @@ export const persistPlugin: PiniaPlugin = ({ store }) => {
     try {
       localStorage.setItem(key, JSON.stringify(state))
     } catch {
-      // quota/storage full kepp working in memory
+        // quota/storage full kepp working in memory
     }
   })
 }

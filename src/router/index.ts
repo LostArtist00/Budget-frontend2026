@@ -1,8 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
-
+// hash history for github pages, no server config needed
 const router = createRouter({
-  // hash history for github pages, no server config needed
   history: createWebHashHistory(),
   routes: [
     {
@@ -21,7 +20,11 @@ const router = createRouter({
       component: () => import('../views/BudgetsView.vue'),
     },
     {
-      
+      path: '/goals',
+      name: 'goals',
+      component: () => import('../views/GoalsView.vue'),
+    },
+    {
       path: '/reports',
       name: 'reports',
       component: () => import('../views/ReportsView.vue'),
@@ -31,13 +34,12 @@ const router = createRouter({
       name: 'settings',
       component: () => import('../views/SettingsView.vue'),
     },
+    // fallback to dashboard
     {
-      // fallback to dashboard
       path: '/:pathMatch(.*)*',
       redirect: '/',
     },
   ],
 })
-
 
 export default router

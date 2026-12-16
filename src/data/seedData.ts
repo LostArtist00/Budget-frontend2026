@@ -1,4 +1,4 @@
-import type { Category, Transaction } from '@/types'
+import type { Category, Goal, Transaction } from '@/types'
 
 // demo data
 function daysAgo(days: number): string {
@@ -21,8 +21,6 @@ export function createSeedCategories(): Category[] {
     { id: 'cat-other', name: 'Other', color: '#64748b', monthlyLimit: null },
   ]
 }
-
-
 
 export function createSeedTransactions(): Transaction[] {
   return [
@@ -59,5 +57,12 @@ export function createSeedTransactions(): Transaction[] {
     { id: 'tx-24', type: 'expense', amount: 14.9, categoryId: 'cat-shopping', description: 'Book', date: daysAgo(11) },
     // other
     { id: 'tx-25', type: 'expense', amount: 15, categoryId: 'cat-other', description: 'Haircut', date: daysAgo(3) },
+  ]
+}
+
+export function createSeedGoals(): Goal[] {
+  return [
+    { id: 'goal-comics', name: 'Comic collection', target: 120, saved: 45, color: '#ec4899' },
+    { id: 'goal-bike', name: 'New bike', target: 450, saved: 180, color: '#3b82f6' },
   ]
 }

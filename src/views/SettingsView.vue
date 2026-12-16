@@ -3,12 +3,14 @@ import { computed, ref } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useCategoriesStore } from '@/stores/categories'
+import { useGoalsStore } from '@/stores/goals'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
 
 const settings = useSettingsStore()
 const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
+const goals = useGoalsStore()
 
 const { show } = useSnackbar()
 
@@ -38,6 +40,7 @@ function confirmAction() {
   if (pendingAction.value === 'restore') {
     transactions.restoreDemoData()
     categories.restoreDemoData()
+    goals.restoreDemoData()
     show('Demo data restored')
   } else if (pendingAction.value === 'clear') {
     transactions.clearAll()

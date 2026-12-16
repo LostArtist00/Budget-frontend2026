@@ -16,6 +16,7 @@ const { visible, message, color } = useSnackbar()
         <RouterLink class="side-link" to="/">Dashboard</RouterLink>
         <RouterLink class="side-link" to="/transactions">Transactions</RouterLink>
         <RouterLink class="side-link" to="/budgets">Budgets</RouterLink>
+        <RouterLink class="side-link" to="/goals">Goals</RouterLink>
         <RouterLink class="side-link" to="/reports">Reports</RouterLink>
         <RouterLink class="side-link" to="/settings">Settings</RouterLink>
       </nav>

@@ -67,8 +67,8 @@ export const useTransactionsStore = defineStore('transactions', () => {
     items.value = items.value.filter((t) => t.id !== id)
   }
 
-  // keep history when deleting a category
   function moveToCategory(fromCategoryId: string, toCategoryId: string) {
+    // keep history when deleting a category
     for (const t of items.value) {
       if (t.categoryId === fromCategoryId) t.categoryId = toCategoryId
     }
@@ -82,7 +82,6 @@ export const useTransactionsStore = defineStore('transactions', () => {
     items.value = createSeedTransactions()
   }
 
- 
   return {
     items,
     totalIncome,
