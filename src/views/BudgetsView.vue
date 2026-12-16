@@ -132,6 +132,9 @@ function confirmDelete() {
                 :style="{ width: card.percent + '%' }"
               ></div>
             </div>
+            <div v-if="card.limit" class="mt-1 text-end">
+              <span class="text-secondary small">{{ Math.round(card.percent) }}%</span>
+            </div>
 
             <div v-if="card.overBudget" class="mt-2">
               <span class="badge text-bg-danger">Over budget!</span>
