@@ -1,42 +1,38 @@
-# .
+# Coinly
 
-This template should help get you started developing with Vue 3 in Vite.
+A simple budget tracker built with Vue 3 as a semester project.
 
-## Recommended IDE Setup
+## Features
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Dashboard with balance, income and expenses overview
+- Transactions: add, edit, delete, search, filter and sort
+- Budgets: monthly limits per category with progress bars
+- Reports: monthly summary and spending by category
+- Settings: currency, restore demo data, clear data
+- All data is stored in the browser (localStorage), it survives refreshes
 
-## Recommended Browser Setup
+## Tech stack
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue 3 (Composition API)
+- TypeScript
+- Vue Router
+- Pinia
+- Bootstrap 5
+- Vite
 
-## Type Support for `.vue` Imports in TS
+## Run locally
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
 ```
-
-### Compile and Hot-Reload for Development
-
-```sh
+npm install
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Build
 
-```sh
+```
 npm run build
 ```
+
+## Live version
+
+https://lostartist00.github.io/Budget-frontend2026/
