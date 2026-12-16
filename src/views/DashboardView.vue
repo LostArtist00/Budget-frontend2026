@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useCategoriesStore } from '@/stores/categories'
+import { useGoalsStore } from '@/stores/goals'
 import { useCurrency } from '@/composables/useCurrency'
 import { useDateFormat } from '@/composables/useDateFormat'
 import StatCard from '@/components/common/StatCard.vue'
@@ -9,8 +11,16 @@ import CategoryChip from '@/components/common/CategoryChip.vue'
 
 const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
+const goals = useGoalsStore()
 const { format } = useCurrency()
 const { format: formatDate } = useDateFormat()
+
+const goalProgress = computed(() =>
+  goals.items.map((goal) => ({
+    ...goal,
+    percent: goal.target > 0 ? Math.min((goal.saved / goal.target) * 100, 100) : 0,
+  })),
+)
 </script>
 
 <template>
@@ -38,6 +48,37 @@ const { format: formatDate } = useDateFormat()
       </div>
       <div class="col-12 col-sm-6 col-xl-3">
         <StatCard label="Spent this month" :value="format(transactions.spentThisMonth)" />
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+        <span class="fw-semibold">Savings goals</span>
+        <RouterLink to="/goals">View goals</RouterLink>
+      </div>
+      <div v-if="goalProgress.length > 0" class="card-body">
+        <div v-for="goal in goalProgress" :key="goal.id" class="mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="fw-semibold">{{ goal.name }}</span>
+            <span class="text-secondary small">
+              {{ format(goal.saved) }} of {{ format(goal.target) }}
+            </span>
+          </div>
+          <div class="progress" style="height: 8px">
+            <div
+              class="progress-bar"
+              :style="{ width: goal.percent + '%', backgroundColor: goal.color }"
+              role="progressbar"
+              :aria-valuenow="Math.round(goal.percent)"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              :aria-label="`${goal.name} progress`"
+            ></div>
+          </div>
+        </div>
+      </div>
+      <div v-else class="card-body text-center text-secondary">
+        No savings goals yet. <RouterLink to="/goals">Create one</RouterLink>
       </div>
     </div>
 
