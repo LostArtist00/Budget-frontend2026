@@ -50,6 +50,10 @@ export const useTransactionsStore = defineStore('transactions', () => {
       .reduce((sum, t) => sum + t.amount, 0),
   )
 
+  const spentThisMonth = computed(() =>
+    Object.values(spendingThisMonth.value).reduce((sum, value) => sum + value, 0),
+  )
+
   function add(data: Omit<Transaction, 'id'>) {
     items.value.push({ ...data, id: crypto.randomUUID() })
   }
@@ -87,6 +91,7 @@ export const useTransactionsStore = defineStore('transactions', () => {
     recent,
     spendingThisMonth,
     incomeThisMonth,
+    spentThisMonth,
     add,
     update,
     remove,

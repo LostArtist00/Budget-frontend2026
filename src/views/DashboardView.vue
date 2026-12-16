@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useCategoriesStore } from '@/stores/categories'
@@ -12,10 +11,6 @@ const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
 const { format } = useCurrency()
 const { format: formatDate } = useDateFormat()
-
-const spentThisMonth = computed(() =>
-  Object.values(transactions.spendingThisMonth).reduce((sum, value) => sum + value, 0),
-)
 </script>
 
 <template>
@@ -42,7 +37,7 @@ const spentThisMonth = computed(() =>
         />
       </div>
       <div class="col-12 col-sm-6 col-xl-3">
-        <StatCard label="Spent this month" :value="format(spentThisMonth)" />
+        <StatCard label="Spent this month" :value="format(transactions.spentThisMonth)" />
       </div>
     </div>
 

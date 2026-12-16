@@ -9,11 +9,7 @@ const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
 const { format } = useCurrency()
 
-const spentThisMonth = computed(() =>
-  Object.values(transactions.spendingThisMonth).reduce((sum, value) => sum + value, 0),
-)
-
-const netThisMonth = computed(() => transactions.incomeThisMonth - spentThisMonth.value)
+const netThisMonth = computed(() => transactions.incomeThisMonth - transactions.spentThisMonth)
 
 const categoryRows = computed(() => {
   const rows = categories.items
@@ -49,7 +45,7 @@ const categoryRows = computed(() => {
       <div class="col-12 col-md-4">
         <StatCard
           label="Expenses this month"
-          :value="format(spentThisMonth)"
+          :value="format(transactions.spentThisMonth)"
           value-class="text-danger"
         />
       </div>
