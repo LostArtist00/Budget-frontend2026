@@ -6,6 +6,9 @@ import { useCategoriesStore } from '@/stores/categories'
 import { useGoalsStore } from '@/stores/goals'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useDateFormat } from '@/composables/useDateFormat'
+import { createBackup, downloadBackup, parseBackup } from '@/utils/backup'
+import type { Backup } from '@/utils/backup'
 
 const settings = useSettingsStore()
 const transactions = useTransactionsStore()
@@ -13,6 +16,7 @@ const categories = useCategoriesStore()
 const goals = useGoalsStore()
 
 const { show } = useSnackbar()
+const { today } = useDateFormat()
 
 // v-model through a writable computed, so the action stays the single place of change
 const currency = computed({
@@ -20,11 +24,15 @@ const currency = computed({
   set: (value: string) => settings.setCurrency(value),
 })
 
-const pendingAction = ref<'restore' | 'clear' | null>(null)
+const pendingAction = ref<'restore' | 'clear' | 'import' | null>(null)
+const pendingBackup = ref<Backup | null>(null)
+const fileInput = ref<HTMLInputElement | null>(null)
 
-const confirmTitle = computed(() =>
-  pendingAction.value === 'restore' ? 'Restore demo data' : 'Clear transactions',
-)
+const confirmTitle = computed(() => {
+  if (pendingAction.value === 'restore') return 'Restore demo data'
+  if (pendingAction.value === 'clear') return 'Clear transactions'
+  return 'Import backup'
+})
 
 const confirmMessage = computed(() => {
   if (pendingAction.value === 'restore') {
@@ -32,6 +40,10 @@ const confirmMessage = computed(() => {
   }
   if (pendingAction.value === 'clear') {
     return 'Delete all transactions? Categories will stay, but every transaction will be removed. This cannot be undone.'
+  }
+  if (pendingAction.value === 'import' && pendingBackup.value) {
+    const b = pendingBackup.value
+    return `Replace everything with the backup? It contains ${b.transactions.length} transactions, ${b.categories.length} categories and ${b.goals.length} goals. This cannot be undone.`
   }
   return ''
 })
@@ -45,8 +57,48 @@ function confirmAction() {
   } else if (pendingAction.value === 'clear') {
     transactions.clearAll()
     show('Transactions cleared')
+  } else if (pendingAction.value === 'import' && pendingBackup.value) {
+    transactions.replaceAll(pendingBackup.value.transactions)
+    categories.replaceAll(pendingBackup.value.categories)
+    goals.replaceAll(pendingBackup.value.goals)
+    show('Backup imported')
   }
   pendingAction.value = null
+  pendingBackup.value = null
+}
+
+function cancelPending() {
+  pendingAction.value = null
+  pendingBackup.value = null
+}
+
+function exportBackup() {
+  downloadBackup(
+    `coinly-backup-${today()}.json`,
+    createBackup(transactions.items, categories.items, goals.items),
+  )
+  show('Backup exported')
+}
+
+function triggerImport() {
+  fileInput.value?.click()
+}
+
+async function onImportFile(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  // reset first, so picking the same file twice still fires change
+  input.value = ''
+  if (!file) return
+
+  const text = await file.text()
+  const backup = parseBackup(text)
+  if (!backup) {
+    show('That file is not a valid Coinly backup')
+    return
+  }
+  pendingBackup.value = backup
+  pendingAction.value = 'import'
 }
 </script>
 
@@ -75,6 +127,20 @@ function confirmAction() {
         <span class="fw-semibold">Data</span>
       </div>
       <div class="card-body d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-secondary" @click="exportBackup">
+          Export backup
+        </button>
+        <button type="button" class="btn btn-outline-secondary" @click="triggerImport">
+          Import backup
+        </button>
+        <input
+          ref="fileInput"
+          type="file"
+          accept=".json,application/json"
+          class="d-none"
+          aria-label="Choose backup file"
+          @change="onImportFile"
+        >
         <button type="button" class="btn btn-outline-secondary" @click="pendingAction = 'restore'">
           Restore demo data
         </button>
@@ -88,10 +154,10 @@ function confirmAction() {
       :open="pendingAction !== null"
       :title="confirmTitle"
       :message="confirmMessage"
-      :confirm-text="pendingAction === 'restore' ? 'Restore' : 'Delete'"
-      :confirm-class="pendingAction === 'restore' ? 'btn-brand' : 'btn-danger'"
+      :confirm-text="pendingAction === 'restore' ? 'Restore' : pendingAction === 'import' ? 'Import' : 'Delete'"
+      :confirm-class="pendingAction === 'clear' ? 'btn-danger' : 'btn-brand'"
       @confirm="confirmAction"
-      @cancel="pendingAction = null"
+      @cancel="cancelPending"
     />
   </div>
 </template>

@@ -21,6 +21,10 @@ const goalProgress = computed(() =>
     percent: goal.target > 0 ? Math.min((goal.saved / goal.target) * 100, 100) : 0,
   })),
 )
+
+const goalsReached = computed(
+  () => goalProgress.value.filter((goal) => goal.saved >= goal.target).length,
+)
 </script>
 
 <template>
@@ -53,7 +57,12 @@ const goalProgress = computed(() =>
 
     <div class="card shadow-sm mb-4">
       <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-        <span class="fw-semibold">Savings goals</span>
+        <span class="fw-semibold">
+          Savings goals
+          <span v-if="goalProgress.length > 0" class="text-secondary fw-normal small">
+            {{ goalsReached }} of {{ goalProgress.length }} reached
+          </span>
+        </span>
         <RouterLink to="/goals">View goals</RouterLink>
       </div>
       <div v-if="goalProgress.length > 0" class="card-body">

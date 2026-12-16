@@ -50,8 +50,11 @@ export const useTransactionsStore = defineStore('transactions', () => {
       .reduce((sum, t) => sum + t.amount, 0),
   )
 
+  // all expenses this month, uncategorized included (total-budget number)
   const spentThisMonth = computed(() =>
-    Object.values(spendingThisMonth.value).reduce((sum, value) => sum + value, 0),
+    items.value
+      .filter((t) => t.type === 'expense' && t.date.startsWith(currentMonthPrefix()))
+      .reduce((sum, t) => sum + t.amount, 0),
   )
 
   function add(data: Omit<Transaction, 'id'>) {
@@ -78,6 +81,11 @@ export const useTransactionsStore = defineStore('transactions', () => {
     items.value = []
   }
 
+  // used by backup import: swap the whole list in one step
+  function replaceAll(next: Transaction[]) {
+    items.value = next
+  }
+
   function restoreDemoData() {
     items.value = createSeedTransactions()
   }
@@ -96,6 +104,7 @@ export const useTransactionsStore = defineStore('transactions', () => {
     remove,
     moveToCategory,
     clearAll,
+    replaceAll,
     restoreDemoData,
   }
 })

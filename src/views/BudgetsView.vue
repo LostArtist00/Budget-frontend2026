@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import type { Category } from '@/types'
 import { useCategoriesStore, OTHER_CATEGORY_ID } from '@/stores/categories'
 import { useTransactionsStore } from '@/stores/transactions'
+import { useSettingsStore } from '@/stores/settings'
 import { useCurrency } from '@/composables/useCurrency'
 import CategoryForm from '@/components/categories/CategoryForm.vue'
 import ModalDialog from '@/components/common/ModalDialog.vue'
@@ -12,9 +13,44 @@ import { useSnackbar } from '@/composables/useSnackbar'
 
 const categories = useCategoriesStore()
 const transactions = useTransactionsStore()
+const settings = useSettingsStore()
 const { format } = useCurrency()
 
 const { show } = useSnackbar()
+
+// total monthly budget: spent vs one simple cap for everything
+const monthSpent = computed(() => transactions.spentThisMonth)
+const monthLimit = computed(() => settings.monthlyLimit)
+const monthPercent = computed(() =>
+  monthLimit.value !== null && monthLimit.value > 0
+    ? Math.min((monthSpent.value / monthLimit.value) * 100, 100)
+    : 0,
+)
+const monthOverBudget = computed(
+  () => monthLimit.value !== null && monthSpent.value > monthLimit.value,
+)
+
+// v-model on a number input casts to number at runtime, hence string | number
+const limitInput = ref<string | number>(
+  monthLimit.value !== null ? String(monthLimit.value) : '',
+)
+
+function saveMonthlyLimit() {
+  const trimmed = String(limitInput.value).trim()
+  if (trimmed === '') {
+    settings.setMonthlyLimit(null)
+    limitInput.value = ''
+    show('Monthly limit removed')
+    return
+  }
+  const value = Number(trimmed)
+  if (!Number.isFinite(value) || value <= 0) {
+    show('Enter a positive number, or leave empty to remove the limit')
+    return
+  }
+  settings.setMonthlyLimit(value)
+  show('Monthly limit saved')
+}
 
 const showModal = ref(false)
 const editingCategory = ref<Category | null>(null)
@@ -92,6 +128,51 @@ function confirmDelete() {
       <button type="button" class="btn btn-brand" @click="openAddForm">
         + Add category
       </button>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <span class="fw-semibold">Total monthly budget</span>
+          <div class="d-flex align-items-center gap-2">
+            <input
+              v-model="limitInput"
+              type="number"
+              min="0"
+              step="any"
+              class="form-control form-control-sm"
+              style="width: 130px"
+              placeholder="No limit"
+              aria-label="Total monthly limit"
+              @keydown.enter="saveMonthlyLimit"
+            >
+            <button type="button" class="btn btn-sm btn-brand" @click="saveMonthlyLimit">
+              Set
+            </button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ format(monthSpent) }} spent</span>
+          <span v-if="monthLimit" class="text-secondary">of {{ format(monthLimit) }}</span>
+          <span v-else class="text-secondary">no limit set</span>
+        </div>
+
+        <div v-if="monthLimit" class="progress" style="height: 8px">
+          <div
+            class="progress-bar"
+            :class="barClass(monthPercent)"
+            :style="{ width: monthPercent + '%' }"
+          ></div>
+        </div>
+        <div v-if="monthLimit" class="mt-1 text-end">
+          <span class="text-secondary small">{{ Math.round(monthPercent) }}%</span>
+        </div>
+
+        <div v-if="monthOverBudget" class="mt-2">
+          <span class="badge text-bg-danger">Over budget!</span>
+        </div>
+      </div>
     </div>
 
     <div v-if="cards.length > 0" class="row g-3">

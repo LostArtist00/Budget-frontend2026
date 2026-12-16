@@ -20,7 +20,13 @@ const { format: formatDate } = useDateFormat()
 </script>
 
 <template>
-  <tr class="clickable" title="Click to edit" @click="emit('edit', transaction)">
+  <tr
+    class="clickable"
+    title="Click or press Enter to edit"
+    tabindex="0"
+    @click="emit('edit', transaction)"
+    @keydown.enter.self="emit('edit', transaction)"
+  >
     <td>{{ formatDate(transaction.date) }}</td>
     <td>{{ transaction.description }}</td>
     <td><CategoryChip :category="categories.get(transaction.categoryId)" /></td>
@@ -47,5 +53,11 @@ const { format: formatDate } = useDateFormat()
 <style scoped>
 .clickable {
   cursor: pointer;
+}
+
+/* visible focus ring for keyboard users */
+.clickable:focus-visible {
+  outline: 2px solid #ec633c;
+  outline-offset: -2px;
 }
 </style>

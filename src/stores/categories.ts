@@ -40,5 +40,10 @@ export const useCategoriesStore = defineStore('categories', () => {
     items.value = createSeedCategories()
   }
 
-  return { items, byId, get, add, update, remove, restoreDemoData }
+  // used by backup import
+  function replaceAll(next: Category[]) {
+    items.value = next
+  }
+
+  return { items, byId, get, add, update, remove, restoreDemoData, replaceAll }
 })

@@ -9,12 +9,12 @@ https://lostartist00.github.io/Budget-frontend2026/
 
 ## Features
 
-- Dashboard with balance, income and expenses overview
-- Transactions: add, edit, delete, search, filter and sort; export the current view to CSV
-- Budgets: monthly limits per category with progress bars
+- Dashboard with balance, income and expenses overview, and savings goals summary
+- Transactions: add, edit, delete, search, filter and sort; export the current view to CSV; full keyboard control (Enter to edit, Escape to close)
+- Budgets: a total monthly budget plus monthly limits per category with progress bars
 - Goals: savings goals with contributions and progress tracking
 - Reports: monthly summary and spending by category
-- Settings: currency, light/dark theme, restore demo data, clear data
+- Settings: currency, light/dark theme, JSON backup export/import, restore demo data, clear data
 - All data is stored in the browser (localStorage), it survives refreshes
 
 ## Tech stack

@@ -29,5 +29,10 @@ export const useGoalsStore = defineStore('goals', () => {
     items.value = createSeedGoals()
   }
 
-  return { items, add, update, remove, contribute, restoreDemoData }
+  // used by backup import
+  function replaceAll(next: Goal[]) {
+    items.value = next
+  }
+
+  return { items, add, update, remove, contribute, restoreDemoData, replaceAll }
 })
