@@ -1,8 +1,18 @@
 <script setup lang="ts">
+import { watchEffect } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+import { useTheme } from 'vuetify'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useSettingsStore } from '@/stores/settings'
 
 const { visible, message, color } = useSnackbar()
+const settings = useSettingsStore()
+const vuetifyTheme = useTheme()
+
+watchEffect(() => {
+  document.documentElement.dataset.bsTheme = settings.theme
+  vuetifyTheme.change(settings.theme)
+})
 </script>
 
 <template>
@@ -20,6 +30,14 @@ const { visible, message, color } = useSnackbar()
         <RouterLink class="side-link" to="/reports">Reports</RouterLink>
         <RouterLink class="side-link" to="/settings">Settings</RouterLink>
       </nav>
+
+      <v-btn
+        :icon="settings.theme === 'light' ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+        variant="text"
+        class="theme-btn mt-auto"
+        :aria-label="settings.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+        @click="settings.toggleTheme()"
+      />
     </aside>
 
     <main class="content">
@@ -85,6 +103,14 @@ const { visible, message, color } = useSnackbar()
   background-color: #ec633c;
   color: #fff;
   font-weight: 600;
+}
+
+.theme-btn {
+  color: #cbd5e1;
+}
+
+.theme-btn:hover {
+  color: #f8fafc;
 }
 
 .content {

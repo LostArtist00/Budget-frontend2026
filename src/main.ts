@@ -24,6 +24,18 @@ app.use(router)
 app.use(
   createVuetify({
     components: { VBtn, VCard, VCardText, VCardTitle, VDialog, VSnackbar },
+    theme: {
+      defaultTheme: 'light',
+      themes: {
+        dark: {
+          dark: true,
+          colors: {
+            background: '#0b0c1f',
+            surface: '#14163a',
+          },
+        },
+      },
+    },
   }),
 )
 

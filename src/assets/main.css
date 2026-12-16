@@ -20,3 +20,35 @@ body {
   border-color: #d5522e;
   color: #fff;
 }
+
+/* dark theme: retint bootstrap's css variables to the navy palette */
+[data-bs-theme='dark'] {
+  --bs-body-bg: #0b0c1f;
+  --bs-body-color: #e2e8f0;
+  --bs-secondary-color: #94a3b8;
+  --bs-tertiary-bg: #1a1d42;
+  --bs-secondary-bg: #171a3d;
+  --bs-card-bg: #14163a;
+  --bs-border-color: #262a52;
+  --bs-border-color-translucent: rgba(148, 163, 184, 0.16);
+  --bs-progress-bg: #262a52;
+  --bs-list-group-border-color: #262a52;
+  --bs-list-group-action-hover-bg: #1a1d42;
+}
+
+[data-bs-theme='dark'] body {
+  background-color: #0b0c1f;
+  color: #e2e8f0;
+}
+
+[data-bs-theme='dark'] .card-header.bg-white {
+  background-color: transparent !important;
+}
+
+[data-bs-theme='dark'] .table-light {
+  --bs-table-bg: #171a3d;
+}
+
+[data-bs-theme='dark'] .table-light th {
+  color: #e2e8f0;
+}

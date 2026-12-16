@@ -38,7 +38,7 @@ defineProps<{
 }
 
 .chip-plain {
-  background-color: #f1f5f9;
-  color: #64748b;
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
 }
 </style>
