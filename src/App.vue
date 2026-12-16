@@ -53,7 +53,8 @@ watchEffect(() => {
 <style scoped>
 .app-shell {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .sidebar {
@@ -63,6 +64,7 @@ watchEffect(() => {
   flex-shrink: 0;
   padding: 1.25rem 0.75rem;
   background-color: #0f102d;
+  overflow-y: auto;
 }
 
 .brand {
@@ -117,6 +119,7 @@ watchEffect(() => {
   flex: 1;
   min-width: 0;
   padding: 2rem;
+  overflow-y: auto;
 }
 
 /* small screens: sidebar becomes top bar */
