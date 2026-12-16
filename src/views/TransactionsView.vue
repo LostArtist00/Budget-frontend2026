@@ -9,11 +9,14 @@ import ModalDialog from '@/components/common/ModalDialog.vue'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { useDateFormat } from '@/composables/useDateFormat'
+import { downloadCsv, toCsv } from '@/utils/csv'
 
 const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
 
 const { show } = useSnackbar()
+const { today } = useDateFormat()
 
 const search = ref('')
 const categoryFilter = ref('all')
@@ -92,6 +95,19 @@ function confirmDelete() {
   }
   deletingTransaction.value = null
 }
+
+function exportCsv() {
+  const header = ['Date', 'Type', 'Description', 'Category', 'Amount']
+  const rows = filteredTransactions.value.map((t) => [
+    t.date,
+    t.type,
+    t.description,
+    categories.get(t.categoryId)?.name ?? 'Uncategorized',
+    String(t.amount),
+  ])
+  downloadCsv(`coinly-transactions-${today()}.csv`, toCsv([header, ...rows]))
+  show(`Exported ${rows.length} transactions`)
+}
 </script>
 
 <template>
@@ -147,6 +163,14 @@ function confirmDelete() {
             Expense
           </button>
         </div>
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          :disabled="filteredTransactions.length === 0"
+          @click="exportCsv"
+        >
+          Export CSV
+        </button>
         <span class="text-secondary ms-auto">
           {{ filteredTransactions.length }} of {{ transactions.items.length }}
         </span>

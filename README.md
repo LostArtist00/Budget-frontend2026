@@ -2,10 +2,12 @@
 
 A simple budget tracker built with Vue 3 as a semester project.
 
+**Live demo:** https://lostartist00.github.io/Budget-frontend2026/
+
 ## Features
 
 - Dashboard with balance, income and expenses overview
-- Transactions: add, edit, delete, search, filter and sort
+- Transactions: add, edit, delete, search, filter and sort; export the current view to CSV
 - Budgets: monthly limits per category with progress bars
 - Goals: savings goals with contributions and progress tracking
 - Reports: monthly summary and spending by category
