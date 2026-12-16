@@ -5,6 +5,7 @@ defineProps<{
   open: boolean
   title: string
   message: string
+  confirmText?: string
 }>()
 
 const emit = defineEmits<{
@@ -21,7 +22,7 @@ const emit = defineEmits<{
         Cancel
       </button>
       <button type="button" class="btn btn-danger" @click="emit('confirm')">
-        Delete
+        {{ confirmText || 'Delete' }}
       </button>
     </div>
   </ModalDialog>

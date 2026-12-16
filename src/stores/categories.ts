@@ -35,5 +35,9 @@ export const useCategoriesStore = defineStore('categories', () => {
     items.value = items.value.filter((c) => c.id !== id)
   }
 
-  return { items, byId, get, add, update, remove }
+  function restoreDemoData() {
+    items.value = createSeedCategories()
+  }
+
+  return { items, byId, get, add, update, remove, restoreDemoData }
 })
