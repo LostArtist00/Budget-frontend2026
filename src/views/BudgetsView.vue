@@ -8,10 +8,13 @@ import CategoryForm from '@/components/categories/CategoryForm.vue'
 import ModalDialog from '@/components/common/ModalDialog.vue'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import { useSnackbar } from '@/composables/useSnackbar'
 
 const categories = useCategoriesStore()
 const transactions = useTransactionsStore()
 const { format } = useCurrency()
+
+const { show } = useSnackbar()
 
 const showModal = ref(false)
 const editingCategory = ref<Category | null>(null)
@@ -58,8 +61,10 @@ function openEditForm(category: Category) {
 function handleSave(data: Omit<Category, 'id'>) {
   if (editingCategory.value) {
     categories.update(editingCategory.value.id, data)
+    show('Category updated')
   } else {
     categories.add(data)
+    show('Category added')
   }
   showModal.value = false
 }
@@ -71,6 +76,7 @@ function openDeleteForm(category: Category) {
 function confirmDelete() {
   if (deletingCategory.value) {
     categories.remove(deletingCategory.value.id)
+    show('Category deleted')
   }
   deletingCategory.value = null
 }

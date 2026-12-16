@@ -8,9 +8,12 @@ import TransactionForm from '@/components/transactions/TransactionForm.vue'
 import ModalDialog from '@/components/common/ModalDialog.vue'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
+import { useSnackbar } from '@/composables/useSnackbar'
 
 const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
+
+const { show } = useSnackbar()
 
 const search = ref('')
 const categoryFilter = ref('all')
@@ -70,8 +73,10 @@ function openEditForm(transaction: Transaction) {
 function handleSave(data: Omit<Transaction, 'id'>) {
   if (editingTransaction.value) {
     transactions.update(editingTransaction.value.id, data)
+    show('Transaction updated')
   } else {
     transactions.add(data)
+    show('Transaction added')
   }
   showModal.value = false
 }
@@ -83,6 +88,7 @@ function openDeleteForm(transaction: Transaction) {
 function confirmDelete() {
   if (deletingTransaction.value) {
     transactions.remove(deletingTransaction.value.id)
+    show('Transaction deleted')
   }
   deletingTransaction.value = null
 }

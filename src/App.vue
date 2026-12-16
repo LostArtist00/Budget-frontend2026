@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { useSnackbar } from '@/composables/useSnackbar'
+
+const { visible, message, color } = useSnackbar()
 </script>
 
 <template>
@@ -22,6 +25,10 @@ import { RouterLink, RouterView } from 'vue-router'
       <RouterView />
     </main>
   </div>
+
+  <v-snackbar v-model="visible" :color="color" timeout="2500">
+    {{ message }}
+  </v-snackbar>
 </template>
 
 <style scoped>

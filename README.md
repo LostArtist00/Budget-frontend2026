@@ -18,6 +18,7 @@ A simple budget tracker built with Vue 3 as a semester project.
 - Vue Router
 - Pinia
 - Bootstrap 5
+- Vuetify (dialogs and snackbars)
 - Vite
 
 ## Run locally

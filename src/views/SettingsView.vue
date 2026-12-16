@@ -4,10 +4,13 @@ import { useSettingsStore } from '@/stores/settings'
 import { useTransactionsStore } from '@/stores/transactions'
 import { useCategoriesStore } from '@/stores/categories'
 import ConfirmDialog from '@/components/common/ConfirmDialog.vue'
+import { useSnackbar } from '@/composables/useSnackbar'
 
 const settings = useSettingsStore()
 const transactions = useTransactionsStore()
 const categories = useCategoriesStore()
+
+const { show } = useSnackbar()
 
 // v-model through a writable computed, so the action stays the single place of change
 const currency = computed({
@@ -35,8 +38,10 @@ function confirmAction() {
   if (pendingAction.value === 'restore') {
     transactions.restoreDemoData()
     categories.restoreDemoData()
+    show('Demo data restored')
   } else if (pendingAction.value === 'clear') {
     transactions.clearAll()
+    show('Transactions cleared')
   }
   pendingAction.value = null
 }
