@@ -2,7 +2,10 @@
 
 A simple budget tracker built with Vue 3 as a semester project.
 
-**Live demo:** https://lostartist00.github.io/Budget-frontend2026/
+
+## Live version
+
+https://lostartist00.github.io/Budget-frontend2026/
 
 ## Features
 
@@ -36,7 +39,3 @@ npm run dev
 ```
 npm run build
 ```
-
-## Live version
-
-https://lostartist00.github.io/Budget-frontend2026/
